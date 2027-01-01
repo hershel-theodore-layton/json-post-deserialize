@@ -5,7 +5,7 @@ use namespace HH\Lib\{C, Dict, File, Str, Vec};
 use namespace HTL\TestChain;
 use function HTL\Expect\expect;
 use function glob, json_decode_with_error;
-use const HHVM_VERSION_ID, JSON_ERROR_CTRL_CHAR, JSON_FB_LOOSE;
+use const JSON_ERROR_CTRL_CHAR, JSON_FB_LOOSE;
 
 <<TestChain\Discover>>
 async function usage_async(
@@ -103,9 +103,7 @@ async function usage_async(
         // The test suite did not include an example
         // of `\f` after a number that wasn't invalid for some
         // other reason, such as leading form feeds.
-        expect($err_of($json, true))->toEqual(
-          HHVM_VERSION_ID >= 414000 ? JSON_ERROR_CTRL_CHAR : null,
-        );
+        expect($err_of($json, true))->toEqual(JSON_ERROR_CTRL_CHAR);
         expect($err_of($json, false))->toEqual(JSON_ERROR_CTRL_CHAR);
         expect(quick_reject($json))->toEqual(Result::SYNTAX_ERROR);
       },
